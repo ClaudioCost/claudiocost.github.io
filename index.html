@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Claudio Costanzo</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Claudio Costanzo — economist. PhD in Economics (ECARES, Université libre de Bruxelles). Research in labour and demographic economics and behavioural economics.">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='32' height='32'><rect width='32' height='32' rx='6' fill='%237a2e33'/><text x='16' y='22' font-size='15' font-family='Georgia,serif' fill='%23ffffff' text-anchor='middle'>CC</text></svg>">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --sans: 'Inter', -apple-system, "Segoe UI", Roboto, sans-serif;
+      --serif: 'Source Serif 4', Georgia, "Times New Roman", serif;
+      --head: var(--serif);
+      --ink: #1b1c1e;
+      --muted: #565b63;
+      --faint: #8a8f97;
+      --accent: #7a2e33;
+      --accent-dark: #5c1f24;
+      --rule: #e8e8e8;
+      --bg: #ffffff;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      background: var(--bg);
+      color: var(--ink);
+      font-family: var(--sans);
+      font-size: 17px;
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+    .wrap { max-width: 780px; margin: 0 auto; padding: 0 28px; }
+
+    /* Header */
+    header {
+      position: sticky; top: 0; z-index: 10;
+      background: rgba(255,255,255,0.92);
+      backdrop-filter: saturate(180%) blur(6px);
+      border-bottom: 1px solid var(--rule);
+    }
+    .nav { display: flex; align-items: baseline; justify-content: space-between; flex-wrap: wrap; gap: .5rem 1rem; padding: .95rem 0; }
+    .brand { font-family: var(--head); font-weight: 600; font-size: 1.15rem; color: var(--ink); text-decoration: none; }
+    .menu { display: flex; gap: 1.6rem; list-style: none; }
+    .menu a { color: var(--muted); text-decoration: none; font-size: .92rem; font-weight: 500; }
+    .menu a:hover, .menu a:focus { color: var(--accent); }
+
+    /* Content links */
+    .body a { color: var(--accent); text-decoration: underline; text-decoration-color: rgba(122,46,51,.35); text-underline-offset: 2px; }
+    .body a:hover { color: var(--accent-dark); text-decoration-color: var(--accent); }
+
+    /* Hero */
+    .hero { display: flex; gap: 2.2rem; align-items: flex-start; padding: 3.2rem 0 2.6rem; }
+    .hero img { width: 156px; height: auto; border-radius: 5px; border: 1px solid var(--rule); flex: 0 0 auto; }
+    h1 { font-family: var(--head); font-size: 2.4rem; font-weight: 600; letter-spacing: -0.01em; line-height: 1.12; margin-bottom: .7rem; }
+    .affil { color: var(--muted); font-size: 1.02rem; margin-bottom: .35rem; }
+    .cv { display: inline-block; margin-top: .9rem; font-size: .9rem; font-weight: 500; color: var(--ink); text-decoration: none; border: 1px solid var(--rule); border-radius: 5px; padding: .42rem .85rem; font-family: var(--sans); }
+    .cv:hover, .cv:focus { border-color: var(--accent); color: var(--accent); }
+
+    .meta { margin-top: 1.4rem; display: grid; gap: .55rem; }
+    .meta .row { display: grid; grid-template-columns: 132px 1fr; column-gap: .7rem; align-items: baseline; }
+    .tag-label { font-size: .7rem; font-weight: 600; letter-spacing: .09em; text-transform: uppercase; color: var(--faint); flex: 0 0 auto; min-width: 108px; font-family: var(--sans); }
+    .tag-vals { color: var(--ink); font-size: .95rem; }
+
+    /* Sections */
+    section { border-top: 1px solid var(--rule); padding: 2.6rem 0; }
+    h2 { font-family: var(--head); font-size: 1.6rem; font-weight: 600; margin-bottom: 1.3rem; }
+    .group { font-size: .73rem; font-weight: 600; letter-spacing: .09em; text-transform: uppercase; color: var(--faint); margin: 1.7rem 0 .7rem; font-family: var(--sans); }
+    .group:first-of-type { margin-top: 0; }
+
+    .item { margin-bottom: 1.15rem; }
+    .p-title { font-family: var(--head); font-weight: 600; font-size: 1.16rem; color: var(--ink); line-height: 1.35; }
+    .p-meta { color: var(--muted); font-size: .92rem; margin-top: .12rem; }
+    .p-desc { color: var(--muted); font-size: .93rem; margin-top: .35rem; }
+    .p-links { font-size: .87rem; margin-top: .34rem; }
+    .p-links a { color: var(--accent); text-decoration: none; }
+    .p-links a:hover, .p-links a:focus { text-decoration: underline; text-underline-offset: 2px; }
+    .p-links .sep { color: var(--faint); margin: 0 .5rem; }
+    .prize { font-size: .9rem; margin-top: .3rem; color: var(--ink); }
+    .prize .star { color: #b8860b; }
+
+    /* Contact */
+    .contact-line { margin-bottom: .7rem; display: flex; gap: .7rem; flex-wrap: wrap; align-items: baseline; }
+    .contact-line .tag-label { min-width: 66px; }
+    .social { width: 22px; height: 22px; fill: var(--muted); vertical-align: middle; }
+    a:hover .social, a:focus .social { fill: var(--accent); }
+    .orcid { width: 15px; height: 15px; vertical-align: -2px; margin-right: 5px; }
+
+    footer { border-top: 1px solid var(--rule); padding: 1.8rem 0 2.4rem; color: var(--faint); font-size: .82rem; }
+
+    @media (max-width: 620px) {
+      body { font-size: 16px; }
+      .hero { flex-direction: column; gap: 1.4rem; padding-top: 2.4rem; }
+      .hero img { width: 130px; }
+      h1 { font-size: 2.05rem; }
+      .meta .row { grid-template-columns: 1fr; column-gap: 0; }
+      .tag-label { min-width: 0; flex-basis: 100%; }
+    }
+  </style>
+</head>
+<body>
+<header>
+  <div class="wrap nav">
+    <a href="#top" class="brand">Claudio Costanzo</a>
+    <ul class="menu">
+      <li><a href="#about">About</a></li>
+      <li><a href="#research">Research</a></li>
+      <li><a href="#teaching">Teaching</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </div>
+</header>
+
+<main id="top" class="body">
+  <!-- About -->
+  <section id="about" style="border-top:none;padding-top:0;">
+    <div class="wrap hero">
+      <img src="assets/profile.jpg" alt="Claudio Costanzo">
+      <div>
+        <h1>Claudio Costanzo</h1>
+        <p class="affil">Postdoctoral researcher at the <a href="https://feb.kuleuven.be/">Department of Economics</a>, KU Leuven.</p>
+        <p class="affil">PhD in Economics, <a href="https://ecares.ulb.be/">ECARES</a>, Université libre de Bruxelles.</p>
+        <a class="cv" href="assets/Claudio_Costanzo_CV.pdf" target="_blank" rel="noopener">Download CV (PDF)</a>
+        <div class="meta">
+          <div class="row"><span class="tag-label">Research fields</span><span class="tag-vals">Labour and demographic economics · Behavioural economics</span></div>
+          <div class="row"><span class="tag-label">Methodologies</span><span class="tag-vals">Structural modeling · Experimental &amp; quasi-experimental methods</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Research -->
+  <section id="research">
+    <div class="wrap">
+      <h2>Research</h2>
+
+      <div class="group">Job Market Paper</div>
+      <div class="item">
+        <div class="p-title">Breadwinner Norms and Household Labor Supply Response to Automation</div>
+        <div class="p-links"><a href="assets/Labor_Supply_Response_to_Automation.pdf" target="_blank" rel="noopener">PDF</a><span class="sep">·</span><a href="assets/Labor_Supply_Response_to_Automation_Appendix.pdf" target="_blank" rel="noopener">Online Appendix</a></div>
+      </div>
+
+      <div class="group">Publications</div>
+      <div class="item">
+        <div class="p-title">Robots, Jobs, and Optimal Fertility Timing</div>
+        <div class="p-meta">Claudio Costanzo (2025) · Journal of Population Economics 38, 51</div>
+        <div class="prize"><span class="star">★</span> <a href="https://glabor.org/2026-kuznets-prize-awarded-to-robots-jobs-and-optimal-fertility-timing/">Kuznets Prize 2026</a> — best paper in <em>J. Popul. Econ. 2025</em></div>
+        <div class="p-links"><a href="https://link.springer.com/epdf/10.1007/s00148-025-01105-3?sharing_token=9Kv3uMZWp4pMW4VoxdK75ve4RwlQNchNByi7wbcMAY4njFQaN0pCeFY2aP04uHZs9FhcmAAqU1rQg7a_73JxkZEQuJhUn1ONWW08CxgABO8TMoHHtBfhyMdTRhE2Aud5KwnE1FW6ZapEk2Nea5gorS4LIv3ShVkOAVFyr6lfoBY%3D" target="_blank" rel="noopener">Published version</a><span class="sep">·</span><a href="assets/Robots__Jobs__and_Optimal_Fertility_Timing.pdf" target="_blank" rel="noopener">PDF</a><span class="sep">·</span><a href="https://doi.org/10.1007/s00148-025-01105-3">DOI</a></div>
+      </div>
+
+      <div class="group">Working Papers</div>
+      <div class="item">
+        <div class="p-title">AI Adoption, Local Labour Demand, and Marriage</div>
+        <div class="p-links"><a href="assets/AI%20adoption__local_labour_demand__and_marriage.pdf" target="_blank" rel="noopener">PDF</a></div>
+      </div>
+      <div class="item">
+        <div class="p-title">LLMs and Youth Labour Reallocation: Evidence from the United Kingdom</div>
+        <div class="p-links"><a href="assets/LLMs_and_Youth_Labour_Reallocation__Evidence_from_the_United_Kingdom.pdf" target="_blank" rel="noopener">PDF</a></div>
+      </div>
+
+      <div class="group">Work in Progress</div>
+      <div class="item">
+        <div class="p-title">AI, the Market for News, and Polarization</div>
+        <div class="p-meta">with A. Blasco, M. Scharfbillig, L. Stoetzer</div>
+      </div>
+      <div class="item">
+        <div class="p-title">Generative AI, Beliefs, and Household Saving</div>
+      </div>
+      <div class="item">
+        <div class="p-title">Algorithmic Feeds and Perceived Polarization</div>
+        <div class="p-meta">with L. Hennen, H. Nosratabadi</div>
+      </div>
+      <div class="item">
+        <div class="p-title">Physical Work, Late-Career Job Loss and Later Pension Eligibility</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Teaching -->
+  <section id="teaching">
+    <div class="wrap">
+      <h2>Teaching</h2>
+      <div class="item">
+        <div class="p-title">TA · Advanced Microeconomics 1: Economic Decision Making</div>
+        <div class="p-meta">KUL (2026–)</div>
+      </div>
+      <div class="item">
+        <div class="p-title">TA · Graduate Econometrics II</div>
+        <div class="p-meta">ULB (2021–2025)</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact -->
+  <section id="contact">
+    <div class="wrap">
+      <h2>Contact</h2>
+      <div class="contact-line"><span class="tag-label">Office</span><span>Department of Economics, KU Leuven (Office 02.162), Leuven, Belgium</span></div>
+      <div class="contact-line"><span class="tag-label">Email</span><span><a href="mailto:claudio.costanzo@kuleuven.be">claudio.costanzo@kuleuven.be</a></span></div>
+      <div class="contact-line"><span class="tag-label">ORCID</span><span><svg class="orcid" viewBox="0 0 256 256" aria-hidden="true"><circle cx="128" cy="128" r="128" fill="#A6CE39"/><path fill="#fff" d="M86.3 186.2H70.9V79.1h15.4v107.1zM108.9 79.1h41.6c39.6 0 57 28.3 57 53.6 0 27.5-21.5 53.6-56.8 53.6h-41.8V79.1zm15.4 93.3h24.5c34.9 0 42.9-26.5 42.9-39.7 0-21.5-13.7-39.7-43.7-39.7h-23.7v79.4zM88.7 56.8c0 5.5-4.5 10.1-10.1 10.1s-10.1-4.6-10.1-10.1c0-5.6 4.5-10.1 10.1-10.1 5.6 0 10.1 4.6 10.1 10.1z"/></svg><a href="https://orcid.org/0009-0001-0937-4629">0009-0001-0937-4629</a></span></div>
+      <div class="contact-line"><span class="tag-label">Links</span>
+        <span><a href="https://be.linkedin.com/in/claudio-costanzo-353939100/en" aria-label="LinkedIn"><svg class="social" role="img" viewBox="0 0 24 24"><path d="M20.447 20.452h-3.554V14.89c0-1.327-.027-3.037-1.851-3.037-1.851 0-2.135 1.445-2.135 2.94v5.659H9.353V9h3.414v1.561h.049c.476-.9 1.637-1.85 3.372-1.85 3.605 0 4.272 2.372 4.272 5.455v6.286zM5.337 7.433c-1.144 0-2.067-.927-2.067-2.068 0-1.142.923-2.067 2.067-2.067s2.067.925 2.067 2.067c0 1.141-.923 2.068-2.067 2.068zM6.756 20.452H3.919V9h2.837v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.73v20.541C0 23.226.792 24 1.771 24h20.451C23.198 24 24 23.226 24 22.271V1.729C24 .774 23.198 0 22.225 0z"/></svg></a></span>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">© 2026 Claudio Costanzo</div>
+</footer>
+</body>
+</html>
