@@ -80,6 +80,13 @@
     .p-links .sep { color: var(--faint); margin: 0 .5rem; }
     .prize { font-size: .9rem; margin-top: .3rem; color: var(--ink); }
     .prize .star { color: #b8860b; }
+    .cite { margin-top: .45rem; }
+    .cite summary { display: inline-block; cursor: pointer; font-size: .87rem; color: var(--accent); list-style: none; }
+    .cite summary::-webkit-details-marker { display: none; }
+    .cite summary::before { content: "▸"; margin-right: .3rem; font-size: .75em; }
+    .cite[open] summary::before { content: "▾"; }
+    .cite summary:hover, .cite summary:focus { text-decoration: underline; text-underline-offset: 2px; }
+    .cite pre { margin-top: .5rem; background: #f7f7f8; border: 1px solid var(--rule); border-radius: 5px; padding: .7rem .8rem; font-size: .78rem; line-height: 1.55; overflow-x: auto; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; color: var(--ink); }
 
     /* Contact */
     .contact-line { margin-bottom: .7rem; display: flex; gap: .7rem; flex-wrap: wrap; align-items: baseline; }
@@ -148,6 +155,19 @@
         <div class="p-meta">Claudio Costanzo (2025) · Journal of Population Economics 38, 51</div>
         <div class="prize"><span class="star">★</span> <a href="https://glabor.org/2026-kuznets-prize-awarded-to-robots-jobs-and-optimal-fertility-timing/">Kuznets Prize 2026</a> — best paper in <em>J. Popul. Econ. 2025</em></div>
         <div class="p-links"><a href="https://link.springer.com/epdf/10.1007/s00148-025-01105-3?sharing_token=9Kv3uMZWp4pMW4VoxdK75ve4RwlQNchNByi7wbcMAY4njFQaN0pCeFY2aP04uHZs9FhcmAAqU1rQg7a_73JxkZEQuJhUn1ONWW08CxgABO8TMoHHtBfhyMdTRhE2Aud5KwnE1FW6ZapEk2Nea5gorS4LIv3ShVkOAVFyr6lfoBY%3D" target="_blank" rel="noopener">Published version</a><span class="sep">·</span><a href="assets/Robots__Jobs__and_Optimal_Fertility_Timing.pdf" target="_blank" rel="noopener">PDF</a><span class="sep">·</span><a href="https://doi.org/10.1007/s00148-025-01105-3">DOI</a></div>
+        <details class="cite">
+          <summary>BibTeX</summary>
+          <pre>@article{costanzo2025robots,
+  author    = {Costanzo, Claudio},
+  title     = {Robots, jobs, and optimal fertility timing},
+  journal   = {Journal of Population Economics},
+  volume    = {38},
+  pages     = {51},
+  year      = {2025},
+  doi       = {10.1007/s00148-025-01105-3},
+  publisher = {Springer}
+}</pre>
+        </details>
       </div>
 
       <div class="group">Working Papers</div>
